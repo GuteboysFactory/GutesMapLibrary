@@ -1,0 +1,6 @@
+# Only the public importer and its documentation belong here.
+*
+!/.gitignore
+!/README.md
+!/module.json
+!/import.mjs
