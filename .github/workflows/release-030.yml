@@ -1,0 +1,22 @@
+name: Publish GutesMapLibrary 0.3.0
+on:
+  push:
+    branches: [main]
+    paths: ['release-data/0.3.0/ready']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the tested archive and publish the Foundry assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat release-data/0.3.0/part-* > GutesMapLibrary-0.3.0.zip
+          echo '2d1f169fd522f7d34ea898f8d0c397c94d79ba1596e4ccbe4b95f0284a48400a  GutesMapLibrary-0.3.0.zip' | sha256sum -c -
+          unzip -tq GutesMapLibrary-0.3.0.zip
+          unzip -p GutesMapLibrary-0.3.0.zip module.json | tr -d '\r' | diff -u module.json -
+          gh release create v0.3.0 module.json GutesMapLibrary-0.3.0.zip --target "$GITHUB_SHA" --title "GutesMapLibrary 0.3.0" --notes "Rise of the Runelords — Chapter 1. Includes 31 prepared scenes and the Sandpoint overview. Tested on Foundry VTT 13.351 and 14.371. See CREDITS.md inside the release package for artwork credits."
