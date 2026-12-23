@@ -1,23 +1,26 @@
 # GutesMapLibrary
 
-Foundry Virtual Tabletop module for **Rise of the Runelords**. Chapter 1 includes 31 playable scenes and the Sandpoint overview. Tested by the maintainer on Foundry VTT 13.351 and 14.371.
+Rise of the Runelords for Foundry VTT 13.351 and 14.371. Version 0.4.0 includes 70 gridless scenes and the Sandpoint and Magnimar city maps.
 
 ## Installation
 
-In Foundry Setup, open Add-on Modules → Install Module. Paste this manifest URL and click Install.
+In Foundry Setup, open Add-on Modules and choose Install Module. Paste this manifest URL.
 
-```text
 https://github.com/GuteboysFactory/GutesMapLibrary/releases/latest/download/module.json
-```
 
-For manual installation, download [GutesMapLibrary-0.3.0.zip](https://github.com/GuteboysFactory/GutesMapLibrary/releases/download/v0.3.0/GutesMapLibrary-0.3.0.zip) from the release. Extract the contents to `Data/modules/gutes-map-library/` so that module.json is directly inside that folder. GitHub's automatic source archives contain only the importer and metadata.
+For manual installation, extract [GutesMapLibrary-0.4.0.zip](https://github.com/GuteboysFactory/GutesMapLibrary/releases/download/v0.4.0/GutesMapLibrary-0.4.0.zip) into Data/modules/gutes-map-library/ with module.json at the top level. GitHub source archives do not include the map pack.
 
-## First use
+## First use and updates
 
-Enable GutesMapLibrary in the world and log in as the primary GM. Open **Scenes → Rise of the Runelords → Chapter 1 - Burnt Offerings**. The first import creates seven categories. No scene is activated automatically.
+Enable the module and sign in as the primary GM. A new world gets both chapters under Rise of the Runelords. No scene is activated automatically.
 
-Use **Add missing maps** to restore missing scenes. Repeated imports preserve existing scenes, tokens and GM edits. Keep the module installed because the scenes reference its images. Floor transitions are manual.
+- Chapter 1 – Burnt Offerings includes 32 maps.
+- Chapter 2 – The Skinsaw Murders includes 40 maps.
+
+When the primary GM opens an existing world, version 0.4.0 replaces the module's 0.3.0 backgrounds, walls and lights in place. Only the current images ship. Scene IDs, tokens, notes and custom additions remain. Check positions on changed layouts. Custom background paths are left alone. Choose **Add missing maps** in Scenes to import Chapter 2 into an existing world. Keep the module installed for the image paths to work.
+
+Scale is estimated and floor transitions are manual. Foxglove Manor ground and attic use visually similar layouts. Geometry and simulated imports were checked for both Foundry generations. Live playtesting of 0.4.0 remains pending.
 
 ## Credits
 
-The complete map pack is distributed as a release asset. See CREDITS.md inside the package for map credits including Narchy Maps and Forgotten Adventures. Artwork remains the property of its respective creators. No ownership of third-party material is claimed.
+See CREDITS.md inside the release package. Artwork remains the property of its respective creators.

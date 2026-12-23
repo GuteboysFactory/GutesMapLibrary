@@ -1,0 +1,50 @@
+name: Publish GutesMapLibrary 0.4.0
+on:
+  push:
+    branches: [main]
+    paths: ['release-data/0.4.0/ready']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify 72 maps
+        run: |
+          set -euo pipefail
+          cat release-data/0.4.0/part-* > maps.zip
+          echo 'd527b7810b4d6a5f5d4839e6b967bfd7b1d8affedcf08b425334a41c4960e603  maps.zip' | sha256sum -c -
+          echo '68214f169d9b46c4aded9132aa5aa255588e9c360e8721f0745f109082d037f5  release-data/0.4.0/scene-data.zip' | sha256sum -c -
+          unzip -q maps.zip -d pack
+          unzip -q release-data/0.4.0/scene-data.zip -d pack
+          cmp module.json pack/module.json
+          cmp import.mjs pack/import.mjs
+          cd pack
+          python3 - <<'PY'
+          import json,hashlib,pathlib
+          p=pathlib.Path
+          rows=json.load(open('catalog.json'))
+          assert len(rows)==len(list(p('images').iterdir()))==72
+          for row in rows:
+              image=p(row['image'].split('/',2)[2])
+              assert hashlib.sha256(image.read_bytes()).hexdigest()==row['sha256']
+              for version in (13,14):
+                  d=json.load(open(f"v{version}/{row['key']}.json"))
+                  assert (d if version==13 else d['levels'][0])['background']['src']==row['image']
+                  assert d['_id']==row['documentId']
+          PY
+          zip -q -0 -r ../GutesMapLibrary-0.4.0.zip images
+          zip -q -r ../GutesMapLibrary-0.4.0.zip v13 v14 *.json *.md import.mjs
+          cd ..
+          unzip -tq GutesMapLibrary-0.4.0.zip
+      - name: Publish and check the Foundry manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v0.4.0 module.json GutesMapLibrary-0.4.0.zip --target "$GITHUB_SHA" --title "GutesMapLibrary 0.4.0" --notes "Rise of the Runelords chapters 1 and 2. Includes 70 gridless scenes and two city maps. 0.3.0 maps are replaced on primary GM login. Select Add missing maps to import Chapter 2 into an existing world. See README for details. Simulated imports passed for Foundry 13 and 14. Live testing is pending."
+          curl -fsSL --retry 5 --retry-all-errors "$(jq -r .manifest module.json)" -o live.json
+          cmp live.json module.json
+          curl -fsSL --retry 5 --retry-all-errors "$(jq -r .download live.json)" -o live.zip
+          cmp live.zip GutesMapLibrary-0.4.0.zip

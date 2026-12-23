@@ -1,13 +1,13 @@
 {
   "id": "gutes-map-library",
   "title": "GutesMapLibrary",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "authors": [
     {
       "name": "Gute's Factory"
     }
   ],
-  "description": "Creates the Rise of the Runelords Chapter 1 scene folders on first GM load. Includes 31 prepared scenes and the Sandpoint overview.",
+  "description": "Rise of the Runelords chapters 1 and 2. Includes 70 gridless scenes and two city maps. Replaces 0.3.0 maps on GM login. Use Add missing maps for Chapter 2 in existing worlds.",
   "compatibility": {
     "minimum": "13.351",
     "verified": "14.371",
@@ -18,5 +18,5 @@
   ],
   "url": "https://github.com/GuteboysFactory/GutesMapLibrary",
   "manifest": "https://github.com/GuteboysFactory/GutesMapLibrary/releases/latest/download/module.json",
-  "download": "https://github.com/GuteboysFactory/GutesMapLibrary/releases/download/v0.3.0/GutesMapLibrary-0.3.0.zip"
+  "download": "https://github.com/GuteboysFactory/GutesMapLibrary/releases/download/v0.4.0/GutesMapLibrary-0.4.0.zip"
 }
