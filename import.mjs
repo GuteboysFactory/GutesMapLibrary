@@ -1,4 +1,4 @@
-const ID='gutes-map-library',ROOT='Rise of the Runelords',CHAPTERS={1:'Chapter 1 - Burnt Offerings',2:'Chapter 2 - The Skinsaw Murders'}
+const ID='gutes-map-library',ROOT='Rise of the Runelords',CHAPTERS={1:'Chapter 1 - Burnt Offerings',2:'Chapter 2 - The Skinsaw Murders',3:'Chapter 3 - The Hook Mountain Massacre'}
 const primary=()=>game.user?.isGM&&(!game.users.activeGM||game.users.activeGM.id===game.user.id)
 const route=p=>foundry.utils.getRoute('modules/'+ID+'/'+p)
 async function read(path){
@@ -85,15 +85,15 @@ async function run(only){
  if(![13,14].includes(v))throw Error('Requires Foundry 13 or 14')
  const rows=await read('catalog.json')
  const counts=await read('chapter-counts.json')
- if(!Array.isArray(rows)||counts[1]!==32||!Number.isInteger(counts[2])||counts[2]<1)throw Error('Incomplete chapter catalog')
+ if(!Array.isArray(rows)||counts[1]!==32||counts[2]!==40||counts[3]!==30||rows.length!==102)throw Error('Incomplete chapter catalog')
  for(const field of ['id','key','documentId']){
    if(rows.some(r=>!r[field])||new Set(rows.map(r=>r[field])).size!==rows.length)throw Error('Invalid or duplicate '+field)
  }
  for(const r of rows){
    r.chapter??=1
-   if(![1,2].includes(r.chapter)||!r.group||!/^[a-z0-9-]+$/.test(r.key)||!r.id.startsWith('gap.map.rotl.ch0'+r.chapter+'.'))throw Error('Invalid map entry '+r.key)
+   if(![1,2,3].includes(r.chapter)||!r.group||!/^[a-z0-9-]+$/.test(r.key)||!r.id.startsWith('gap.map.rotl.ch0'+r.chapter+'.'))throw Error('Invalid map entry '+r.key)
  }
- for(const n of [1,2])if(rows.filter(r=>r.chapter===n).length!==counts[n])throw Error('Incomplete chapter '+n)
+ for(const n of [1,2,3])if(rows.filter(r=>r.chapter===n).length!==counts[n])throw Error('Incomplete chapter '+n)
  const selected=rows.filter(r=>!only||r.chapter===(only==='upgrade'?1:only))
  const pending=[],changes=[]
  const legacy=await read('legacy.json')
@@ -115,7 +115,7 @@ async function run(only){
  if(pending.length){
  ui.notifications.info('GutesMapLibrary - Importing '+pending.length+' maps.')
  const root=await folder(ROOT),groups=new Map()
- for(const n of [1,2]){
+ for(const n of [1,2,3]){
    const names=new Set(pending.filter(([r])=>r.chapter===n).map(([r])=>r.group))
    if(!names.size)continue
    const chapter=await folder(CHAPTERS[n],root)
@@ -141,7 +141,7 @@ function install(only){
 }
 Hooks.once('init',()=>{
  game.settings.register(ID,'installed',{scope:'world',config:false,type:Boolean,default:false})
- game.modules.get(ID).api={importChapter1:()=>install(1),importChapter2:()=>install(2),importAll:()=>install()}
+ game.modules.get(ID).api={importChapter1:()=>install(1),importChapter2:()=>install(2),importChapter3:()=>install(3),importAll:()=>install()}
 })
 Hooks.once('ready',()=>{
  if(primary())return install(game.settings.get(ID,'installed')?'upgrade':undefined).catch(()=>{})
